@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_dashboard_header"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="28dp">
+
+            <TextView
+                android:id="@+id/btnBack"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:text="←  Back"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/tvPageTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Add Property"
+                android:textColor="@color/white"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPageSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="List your property and reach potential tenants."
+                android:textColor="#D1FAE5"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="* Required fields"
+                android:textSize="13sp"
+                android:textColor="#DC2626" />
+
+
+            <LinearLayout
+                style="@style/PropertySectionCard">
+
+                <TextView
+                    style="@style/PropertySectionTitle"
+                    android:text="Property Photos *" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Add clear photos of your rental property." />
+
+                <LinearLayout
+                    android:id="@+id/layoutPhotoUpload"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_photo_upload"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/ivPropertyPhoto"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="Selected property photo"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutPhotoPlaceholder"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/ic_camera"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="Upload Property Photo"
+                            android:textColor="@color/primary_dark"
+                            android:textStyle="bold"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="Capture or select an image"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCamera"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="54dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:text="Camera"
+                        android:textAllCaps="false"
+                        android:textSize="13sp"
+                        android:textColor="@color/primary_dark"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        app:cornerRadius="12dp"
+                        app:strokeColor="@color/primary"
+                        app:icon="@drawable/ic_camera"
+                        app:iconSize="20dp"
+                        app:iconGravity="textStart"
+                        app:iconTint="@color/primary" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnGallery"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="54dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="5dp"
+                        android:text="Gallery"
+                        android:textAllCaps="false"
+                        android:textSize="13sp"
+                        android:textColor="@color/primary_dark"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        app:cornerRadius="12dp"
+                        app:strokeColor="@color/primary"
+                        app:icon="@drawable/ic_gallery"
+                        app:iconSize="20dp"
+                        app:iconGravity="textStart"
+                        app:iconTint="@color/primary" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                style="@style/PropertySectionCard">
+
+                <TextView
+                    style="@style/PropertySectionTitle"
+                    android:text="Basic Information" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etPropertyTitle"
+                    android:text="Property Title *" />
+
+                <EditText
+                    android:id="@+id/etPropertyTitle"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. Modern Apartment in Shah Alam"
+                    android:inputType="textCapWords"
+                    android:maxLength="100" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/spPropertyType"
+                    android:text="Property Type *" />
+
+                <Spinner
+                    android:id="@+id/spPropertyType"
+                    style="@style/PropertySpinner"
+                    android:entries="@array/property_types"
+                    android:spinnerMode="dropdown" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etDescription"
+                    android:text="Property Description *" />
+
+                <EditText
+                    android:id="@+id/etDescription"
+                    style="@style/PropertyInputField"
+                    android:layout_height="140dp"
+                    android:gravity="top|start"
+                    android:hint="Describe your property, nearby amenities and rental conditions..."
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:singleLine="false"
+                    android:maxLength="1000"
+                    android:scrollbars="vertical" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Maximum 1,000 characters." />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                style="@style/PropertySectionCard">
+
+                <TextView
+                    style="@style/PropertySectionTitle"
+                    android:text="Rental Details" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Enter all amounts in Malaysian Ringgit (RM)." />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etMonthlyRent"
+                    android:text="Monthly Rental (RM) *" />
+
+                <EditText
+                    android:id="@+id/etMonthlyRent"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 1200"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etSecurityDeposit"
+                    android:text="Security Deposit (RM) *" />
+
+                <EditText
+                    android:id="@+id/etSecurityDeposit"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 2400"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etUtilityDeposit"
+                    android:text="Utility Deposit (RM) *" />
+
+                <EditText
+                    android:id="@+id/etUtilityDeposit"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 600"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etOtherFees"
+                    android:text="Other Fees (RM)" />
+
+                <EditText
+                    android:id="@+id/etOtherFees"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 150"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Enter 0 if no deposit or additional fees apply." />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                style="@style/PropertySectionCard">
+
+                <TextView
+                    style="@style/PropertySectionTitle"
+                    android:text="Property Location" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etAddress"
+                    android:text="Address *" />
+
+                <EditText
+                    android:id="@+id/etAddress"
+                    style="@style/PropertyInputField"
+                    android:layout_height="100dp"
+                    android:gravity="top|start"
+                    android:hint="Street, building and residential area"
+                    android:inputType="textPostalAddress|textMultiLine"
+                    android:singleLine="false"
+                    android:maxLength="250" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etCity"
+                    android:text="City *" />
+
+                <EditText
+                    android:id="@+id/etCity"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. Shah Alam"
+                    android:inputType="textCapWords"
+                    android:maxLength="60" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/spState"
+                    android:text="State *" />
+
+                <Spinner
+                    android:id="@+id/spState"
+                    style="@style/PropertySpinner"
+                    android:entries="@array/malaysia_states"
+                    android:spinnerMode="dropdown" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etPostcode"
+                    android:text="Postcode *" />
+
+                <EditText
+                    android:id="@+id/etPostcode"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 40000"
+                    android:inputType="number"
+                    android:maxLength="5" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSelectLocation"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:layout_marginTop="18dp"
+                    android:text="Select Location on Map"
+                    android:textAllCaps="false"
+                    android:textColor="@color/primary_dark"
+                    android:textSize="14sp"
+                    app:cornerRadius="12dp"
+                    app:strokeColor="@color/primary"
+                    app:icon="@drawable/ic_location"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/primary" />
+
+                <TextView
+                    android:id="@+id/tvSelectedLocation"
+                    style="@style/PropertyHelperText"
+                    android:text="No map location selected"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                style="@style/PropertySectionCard">
+
+                <TextView
+                    style="@style/PropertySectionTitle"
+                    android:text="Property Details" />
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:baselineAligned="false">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="7dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/PropertyInputLabel"
+                            android:labelFor="@id/etBedrooms"
+                            android:text="Bedrooms *" />
+
+                        <EditText
+                            android:id="@+id/etBedrooms"
+                            style="@style/PropertyInputField"
+                            android:hint="e.g. 3"
+                            android:inputType="number"
+                            android:maxLength="2" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="7dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/PropertyInputLabel"
+                            android:labelFor="@id/etBathrooms"
+                            android:text="Bathrooms *" />
+
+                        <EditText
+                            android:id="@+id/etBathrooms"
+                            style="@style/PropertyInputField"
+                            android:hint="e.g. 2"
+                            android:inputType="number"
+                            android:maxLength="2" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/spFurnishing"
+                    android:text="Furnishing *" />
+
+                <Spinner
+                    android:id="@+id/spFurnishing"
+                    style="@style/PropertySpinner"
+                    android:entries="@array/furnishing_types"
+                    android:spinnerMode="dropdown" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                style="@style/PropertySectionCard">
+
+                <TextView
+                    style="@style/PropertySectionTitle"
+                    android:text="Facilities and Amenities" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Select all facilities available at the property." />
+
+                <CheckBox
+                    android:id="@+id/cbWifi"
+                    style="@style/PropertyCheckbox"
+                    android:text="Wi-Fi" />
+
+                <CheckBox
+                    android:id="@+id/cbParking"
+                    style="@style/PropertyCheckbox"
+                    android:text="Car Parking" />
+
+                <CheckBox
+                    android:id="@+id/cbAirConditioning"
+                    style="@style/PropertyCheckbox"
+                    android:text="Air Conditioning" />
+
+                <CheckBox
+                    android:id="@+id/cbWashingMachine"
+                    style="@style/PropertyCheckbox"
+                    android:text="Washing Machine" />
+
+                <CheckBox
+                    android:id="@+id/cbRefrigerator"
+                    style="@style/PropertyCheckbox"
+                    android:text="Refrigerator" />
+
+                <CheckBox
+                    android:id="@+id/cbSwimmingPool"
+                    style="@style/PropertyCheckbox"
+                    android:text="Swimming Pool" />
+
+                <CheckBox
+                    android:id="@+id/cbGym"
+                    style="@style/PropertyCheckbox"
+                    android:text="Gymnasium" />
+
+                <CheckBox
+                    android:id="@+id/cbSecurity"
+                    style="@style/PropertyCheckbox"
+                    android:text="24-Hour Security" />
+
+                <CheckBox
+                    android:id="@+id/cbLift"
+                    style="@style/PropertyCheckbox"
+                    android:text="Lift" />
+
+                <CheckBox
+                    android:id="@+id/cbPublicTransport"
+                    style="@style/PropertyCheckbox"
+                    android:text="Nearby Public Transport" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                style="@style/PropertySectionCard">
+
+                <TextView
+                    style="@style/PropertySectionTitle"
+                    android:text="Contact and Availability" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etContactNumber"
+                    android:text="Contact Number *" />
+
+                <EditText
+                    android:id="@+id/etContactNumber"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 0123456789"
+                    android:inputType="phone"
+                    android:maxLength="15" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Tenants can contact you through WhatsApp or phone calls." />
+
+                <CheckBox
+                    android:id="@+id/cbContactConsent"
+                    style="@style/PropertyCheckbox"
+                    android:layout_marginTop="10dp"
+                    android:text="I agree to display this contact number to signed-in users. *" />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/spAvailability"
+                    android:text="Property Availability *" />
+
+                <Spinner
+                    android:id="@+id/spAvailability"
+                    style="@style/PropertySpinner"
+                    android:entries="@array/property_status"
+                    android:spinnerMode="dropdown" />
+
+            </LinearLayout>
+
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="20dp"
+                android:indeterminateTint="@color/primary"
+                android:visibility="gone" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPublishProperty"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="24dp"
+                android:text="Publish Property"
+                android:textAllCaps="false"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/primary_dark"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_add_circle"
+                app:iconGravity="textStart"
+                app:iconTint="@color/white" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancel"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="8dp"
+                android:text="Cancel"
+                android:textAllCaps="false"
+                android:textColor="@color/text_secondary"
+                android:textSize="16sp"
+                app:cornerRadius="16dp"
+                app:strokeColor="#D1D5DB" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

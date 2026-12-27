@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- PROPERTY TYPES -->
+
+    <string-array name="property_types">
+        <item>Select Property Type</item>
+        <item>House</item>
+        <item>Room</item>
+        <item>Apartment</item>
+        <item>Condominium</item>
+    </string-array>
+
+    <!-- FURNISHING TYPES -->
+
+    <string-array name="furnishing_types">
+        <item>Select Furnishing</item>
+        <item>Fully Furnished</item>
+        <item>Partially Furnished</item>
+        <item>Unfurnished</item>
+    </string-array>
+
+
+    <string-array name="malaysia_states">
+        <item>Select State</item>
+        <item>Johor</item>
+        <item>Kedah</item>
+        <item>Kelantan</item>
+        <item>Melaka</item>
+        <item>Negeri Sembilan</item>
+        <item>Pahang</item>
+        <item>Perak</item>
+        <item>Perlis</item>
+        <item>Pulau Pinang</item>
+        <item>Sabah</item>
+        <item>Sarawak</item>
+        <item>Selangor</item>
+        <item>Terengganu</item>
+        <item>W.P. Kuala Lumpur</item>
+        <item>W.P. Labuan</item>
+        <item>W.P. Putrajaya</item>
+    </string-array>
+
+
+    <string-array name="property_status">
+        <item>Available</item>
+        <item>Rented</item>
+    </string-array>
+
+</resources>

@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- HEADER -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_dashboard_header"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="28dp">
+
+            <TextView
+                android:id="@+id/btnBack"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:text="←  Back"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:src="@drawable/ic_calculator"
+                android:importantForAccessibility="no"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Rental Cost Calculator"
+                android:textColor="@color/white"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Plan your rental expenses and split costs with your housemates."
+                android:textColor="#D1FAE5"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp" />
+
+        </LinearLayout>
+
+        <!-- MAIN CONTENT -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="32dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="* Required fields"
+                android:textSize="13sp"
+                android:textColor="#DC2626" />
+
+            <!-- RENTAL INFORMATION -->
+
+            <LinearLayout
+                style="@style/PropertySectionCard">
+
+                <TextView
+                    style="@style/PropertySectionTitle"
+                    android:text="Rental Information" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Enter the total amount for the entire property in Malaysian Ringgit (RM)." />
+
+                <!-- MONTHLY RENT -->
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etMonthlyRent"
+                    android:text="Monthly Rental (RM) *" />
+
+                <EditText
+                    android:id="@+id/etMonthlyRent"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 1200"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10" />
+
+                <!-- SECURITY DEPOSIT -->
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etSecurityDeposit"
+                    android:text="Security Deposit (RM)" />
+
+                <EditText
+                    android:id="@+id/etSecurityDeposit"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 2400"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10" />
+
+                <!-- UTILITY DEPOSIT -->
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etUtilityDeposit"
+                    android:text="Utility Deposit (RM)" />
+
+                <EditText
+                    android:id="@+id/etUtilityDeposit"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 600"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10" />
+
+                <!-- OTHER FEES -->
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etOtherFees"
+                    android:text="Agreement and Other Fees (RM)" />
+
+                <EditText
+                    android:id="@+id/etOtherFees"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 150"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Leave optional fields empty if no additional charges apply." />
+
+            </LinearLayout>
+
+            <!-- SHARED EXPENSES -->
+
+            <LinearLayout
+                style="@style/PropertySectionCard">
+
+                <TextView
+                    style="@style/PropertySectionTitle"
+                    android:text="Shared Expenses" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Estimate the monthly expenses shared among tenants." />
+
+                <!-- MONTHLY UTILITIES -->
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etMonthlyUtilities"
+                    android:text="Monthly Utilities (RM)" />
+
+                <EditText
+                    android:id="@+id/etMonthlyUtilities"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 200"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Include estimated electricity, water and internet bills." />
+
+                <!-- NUMBER OF TENANTS -->
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etHousemates"
+                    android:text="Number of Tenants *" />
+
+                <EditText
+                    android:id="@+id/etHousemates"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 4"
+                    android:inputType="number"
+                    android:maxLength="2"
+                    android:text="1" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Include yourself. Enter 1 if you are renting alone." />
+
+            </LinearLayout>
+
+            <!-- PERSONAL BUDGET -->
+
+            <LinearLayout
+                style="@style/PropertySectionCard">
+
+                <TextView
+                    style="@style/PropertySectionTitle"
+                    android:text="Personal Budget" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Check whether your estimated monthly expenses fit your budget." />
+
+                <TextView
+                    style="@style/PropertyInputLabel"
+                    android:labelFor="@id/etMonthlyBudget"
+                    android:text="Your Monthly Budget (RM)" />
+
+                <EditText
+                    android:id="@+id/etMonthlyBudget"
+                    style="@style/PropertyInputField"
+                    android:hint="e.g. 500"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10" />
+
+                <TextView
+                    style="@style/PropertyHelperText"
+                    android:text="Optional. Leave empty to skip the budget comparison." />
+
+            </LinearLayout>
+
+            <!-- CALCULATE BUTTON -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCalculate"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="22dp"
+                android:text="Calculate Rental Cost"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                app:backgroundTint="@color/primary_dark"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_calculator"
+                app:iconGravity="textStart"
+                app:iconPadding="10dp"
+                app:iconTint="@color/white" />
+
+            <!-- RESET BUTTON -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReset"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="6dp"
+                android:text="Reset Calculator"
+                android:textAllCaps="false"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary_dark"
+                app:strokeColor="@color/primary"
+                app:cornerRadius="14dp" />
+
+            <!-- CALCULATION RESULTS -->
+
+            <LinearLayout
+                android:id="@+id/layoutResults"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="24dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your Rental Summary"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary" />
+
+                <!-- MONTHLY COST PER PERSON -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_total_cost"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Your Monthly Payment"
+                        android:textColor="#D1FAE5"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/tvMonthlyPerPerson"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textSize="32sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        tools:text="RM 350.00" />
+
+                    <TextView
+                        android:id="@+id/tvSharingInfo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="#D1FAE5"
+                        android:textSize="13sp"
+                        android:gravity="center"
+                        tools:text="Shared equally among 4 tenants" />
+
+                </LinearLayout>
+
+                <!-- MOVE-IN COST BREAKDOWN -->
+
+                <LinearLayout
+                    style="@style/PropertySectionCard">
+
+                    <TextView
+                        style="@style/PropertySectionTitle"
+                        android:text="Move-in Cost Breakdown" />
+
+                    <!-- FIRST MONTH RENT -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="First Month Rent"
+                            android:textSize="14sp"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView
+                            android:id="@+id/tvRentResult"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"
+                            tools:text="RM 1,200.00" />
+
+                    </LinearLayout>
+
+                    <!-- SECURITY DEPOSIT -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Security Deposit"
+                            android:textSize="14sp"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView
+                            android:id="@+id/tvSecurityResult"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"
+                            tools:text="RM 2,400.00" />
+
+                    </LinearLayout>
+
+                    <!-- UTILITY DEPOSIT -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Utility Deposit"
+                            android:textSize="14sp"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView
+                            android:id="@+id/tvUtilityDepositResult"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"
+                            tools:text="RM 600.00" />
+
+                    </LinearLayout>
+
+                    <!-- OTHER FEES -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Other Fees"
+                            android:textSize="14sp"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView
+                            android:id="@+id/tvOtherFeesResult"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"
+                            tools:text="RM 150.00" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="16dp"
+                        android:background="#E5E7EB" />
+
+                    <!-- TOTAL MOVE-IN COST -->
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Total Move-in Cost"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvTotalMoveIn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:textColor="@color/primary_dark"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        tools:text="RM 4,350.00" />
+
+                    <!-- MOVE-IN COST PER PERSON -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_calculator_card"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Move-in Cost Per Person"
+                            android:textColor="@color/primary_dark"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvMoveInPerPerson"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:textSize="23sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/primary_dark"
+                            tools:text="RM 1,087.50" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- MONTHLY EXPENSE BREAKDOWN -->
+
+                <LinearLayout
+                    style="@style/PropertySectionCard">
+
+                    <TextView
+                        style="@style/PropertySectionTitle"
+                        android:text="Monthly Expenses Per Person" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Rental"
+                            android:textSize="14sp"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView
+                            android:id="@+id/tvRentPerPerson"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"
+                            tools:text="RM 300.00" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Utilities"
+                            android:textSize="14sp"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView
+                            android:id="@+id/tvUtilitiesPerPerson"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"
+                            tools:text="RM 50.00" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- BUDGET ANALYSIS -->
+
+                <LinearLayout
+                    android:id="@+id/layoutBudgetAnalysis"
+                    style="@style/PropertySectionCard">
+
+                    <TextView
+                        style="@style/PropertySectionTitle"
+                        android:text="Monthly Budget Analysis" />
+
+                    <TextView
+                        android:id="@+id/tvBudgetStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_status_available"
+                        android:textColor="@color/primary_dark"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        tools:text="Within Budget" />
+
+                    <!-- BUDGET PERCENTAGE -->
+
+                    <TextView
+                        android:id="@+id/tvBudgetPercentage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        tools:text="70% of monthly budget used" />
+
+                    <!-- PROGRESS BAR -->
+
+                    <ProgressBar
+                        android:id="@+id/budgetProgressBar"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="14dp"
+                        android:layout_marginTop="10dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/bg_budget_progress"
+                        tools:progress="70" />
+
+                    <!-- MONTHLY BUDGET -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Your Budget"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvBudgetAmount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_primary"
+                            android:textStyle="bold"
+                            android:textSize="14sp"
+                            tools:text="RM 500.00" />
+
+                    </LinearLayout>
+
+                    <!-- REMAINING BUDGET -->
+
+                    <TextView
+                        android:id="@+id/tvBalanceLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:text="Remaining Budget"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvRemainingBudget"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:textSize="25sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/primary_dark"
+                        tools:text="RM 150.00" />
+
+                    <TextView
+                        android:id="@+id/tvBudgetAdvice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="3dp"
+                        tools:text="Your estimated monthly rental expenses are within your budget." />
+
+                </LinearLayout>
+
+                <!-- DISCLAIMER -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Estimates assume equal cost sharing. Actual expenses may vary depending on your rental agreement and utility usage."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="3dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="primary">#059669</color>
+    <color name="primary_dark">#064E3B</color>
+    <color name="primary_light">#D1FAE5</color>
+
+    <color name="background">#F9FAFB</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="card_background">#FFFFFF</color>
+
+    <color name="text_primary">#1F2937</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_hint">#9CA3AF</color>
+
+    <color name="success">#16A34A</color>
+    <color name="warning">#F59E0B</color>
+    <color name="error">#DC2626</color>
+    <color name="favourite">#FF5A5F</color>
+
+    <color name="divider">#E5E7EB</color>
+    <color name="input_background">#F3F4F6</color>
+    <color name="whatsapp_green">#25D366</color>
+    <color name="transparent">#00000000</color>
+
+    <color name="purple_200">#34D399</color>
+    <color name="purple_500">#059669</color>
+    <color name="purple_700">#064E3B</color>
+    <color name="teal_200">#6EE7B7</color>
+    <color name="teal_700">#047857</color>
+
+</resources>
