@@ -16,6 +16,34 @@ platform that supports property discovery, listing management,
 location-based searches, rental cost estimation and viewing
 appointment management.
 
+
+## 📱 Application Screenshots
+
+### Account Management
+
+| Welcome | Login | Registration | Profile |
+|:---:|:---:|:---:|:---:|
+| ![Welcome](screenshots_cropped/welcome.png) | ![Login](screenshots_cropped/login.png) | ![Register](screenshots_cropped/register.png) | ![Profile](screenshots_cropped/profile.png) |
+
+### Tenant Dashboard and Property Discovery
+
+| Tenant Dashboard | Property Details | Explore Map | Saved Properties |
+|:---:|:---:|:---:|:---:|
+| ![Tenant Dashboard](screenshots_cropped/tenant_dashboard.png) | ![Property Details](screenshots_cropped/property_details.png) | ![Explore Map](screenshots_cropped/explore_map.png) | ![Saved Properties](screenshots_cropped/saved_properties.png) |
+
+### Landlord Property Management
+
+| Landlord Dashboard | Add Property | Manage Listings | Viewing Requests |
+|:---:|:---:|:---:|:---:|
+| ![Landlord Dashboard](screenshots_cropped/landlord_dashboard.png) | ![Add Property](screenshots_cropped/add_property.png) | ![Manage Listings](screenshots_cropped/manage_listings.png) | ![Viewing Requests](screenshots_cropped/viewing_requests.png) |
+
+### Additional Features
+
+| Rental Calculator | Request Viewing | My Viewings | Notifications |
+|:---:|:---:|:---:|:---:|
+| ![Calculator](screenshots_cropped/calculator.png) | ![Request Viewing](screenshots_cropped/request_viewing.png) | ![My Viewings](screenshots_cropped/my_viewings.png) | ![Notifications](screenshots_cropped/notifications.png) |
+
+
 ## 📌 Project Background
 
 Finding suitable rental accommodation can be challenging due
